@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dr Irfan Vahidy – A career across five countries</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="dr-widgets.css">
+  <style>
+    :root {
+      --bg: #070b17;
+      --card: #10162e;
+      --ink: #eef2ff;
+      --mute: #9aa6c8;
+      --line: rgba(255, 255, 255, .1);
+      --brand: #7c5cff;
+      --brand2: #4a35c9;
+      --soft: #1a2347;
+      --accent: #ffb454;
+      --cy: #22d3ee;
+      --glass: rgba(255, 255, 255, .05);
+      box-sizing: border-box;
+      color-scheme: dark
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .logo,
+    .k {
+      font-family: Sora, Inter, system-ui, sans-serif
+    }
+
+    a {
+      color: inherit
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px
+    }
+
+    #bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--brand), var(--cy), var(--accent));
+      z-index: 60
+    }
+
+    .nav {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1120px, calc(100% - 24px));
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 8px 8px 20px;
+      border-radius: 999px;
+      background: rgba(10, 14, 30, .55);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line)
+    }
+
+    .logo {
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -.02em
+    }
+
+    .logo span {
+      color: var(--accent)
+    }
+
+    .nl {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px
+    }
+
+    .nl a.t {
+      text-decoration: none;
+      color: var(--mute);
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: .2s
+    }
+
+    .nl a.t:hover {
+      color: #fff;
+      background: var(--glass)
+    }
+
+    @media(max-width:700px) {
+      .nl a.t {
+        display: none
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font: 600 14.5px inherit;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .p {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 10px 28px -10px var(--brand)
+    }
+
+    .o {
+      background: var(--accent);
+      color: #1b1200;
+      box-shadow: 0 10px 28px -10px var(--accent)
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 140px 0 70px;
+      --mx: 50%;
+      --my: 30%
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(560px circle at var(--mx) var(--my), rgba(124, 92, 255, .25), transparent 60%);
+      pointer-events: none
+    }
+
+    .au {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .5;
+      animation: drift 16s ease-in-out infinite
+    }
+
+    .a1 {
+      width: 480px;
+      height: 480px;
+      background: #7c5cff;
+      top: -160px;
+      left: -120px
+    }
+
+    .a2 {
+      width: 380px;
+      height: 380px;
+      background: #22d3ee;
+      top: 20%;
+      right: -140px;
+      animation-delay: -6s;
+      opacity: .3
+    }
+
+    .a3 {
+      width: 340px;
+      height: 340px;
+      background: #ffb454;
+      bottom: -160px;
+      left: 35%;
+      animation-delay: -10s;
+      opacity: .25
+    }
+
+    @keyframes drift {
+      50% {
+        transform: translate(60px, -40px) scale(1.15)
+      }
+    }
+
+    .hi {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 30px;
+      align-items: center
+    }
+
+    @media(max-width:860px) {
+      .hi {
+        grid-template-columns: 1fr
+      }
+
+      .hero {
+        padding-top: 116px
+      }
+
+      .phw {
+        order: -1
+      }
+    }
+
+    .eb {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px
+    }
+
+    .eb::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--accent)
+    }
+
+    .name {
+      font-size: clamp(52px, 10vw, 124px);
+      line-height: .92;
+      letter-spacing: -.055em;
+      margin: 0 0 22px;
+      font-weight: 800
+    }
+
+    .name .ln2 {
+      display: block
+    }
+
+    .name .g {
+      color: #a78bfa
+    }
+
+    .name .g .cl {
+      color: hsl(calc(262 - (var(--i) - 8)*13) 92% 70%)
+    }
+
+    .cl {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(70%) rotate(7deg);
+      animation: up .9s cubic-bezier(.2, .8, .2, 1) forwards;
+      animation-delay: calc(var(--i)*45ms + .1s)
+    }
+
+    @keyframes up {
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .tag {
+      font-size: clamp(17px, 2.2vw, 22px);
+      color: var(--mute);
+      max-width: 560px;
+      margin: 0 0 24px
+    }
+
+    #rot {
+      color: #fff;
+      font-weight: 600;
+      display: inline-block;
+      transition: transform .35s, opacity .35s
+    }
+
+    #rot.out {
+      transform: translateY(-.4em);
+      opacity: 0
+    }
+
+    .creds {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .creds span {
+      border: 1px solid var(--line);
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: .25s
+    }
+
+    .creds span:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      color: var(--accent)
+    }
+
+    .phw {
+      position: relative;
+      width: min(300px, 70vw);
+      height: min(300px, 70vw);
+      margin: 0 auto
+    }
+
+    .rg {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #7c5cff, #22d3ee, #ffb454, #7c5cff);
+      animation: spin 9s linear infinite;
+      filter: blur(2px)
+    }
+
+    .rg::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: var(--bg)
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .ph {
+      position: absolute;
+      inset: 14px;
+      width: calc(100% - 28px);
+      height: calc(100% - 28px);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 1
+    }
+
+    .fb {
+      position: absolute;
+      z-index: 2;
+      background: rgba(16, 22, 46, .8);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      animation: fl 5s ease-in-out infinite
+    }
+
+    .fb small {
+      display: block;
+      font-weight: 500;
+      color: var(--mute);
+      font-size: 11px
+    }
+
+    .f1 {
+      left: -14%;
+      top: 10%
+    }
+
+    .f2 {
+      right: -12%;
+      bottom: 12%;
+      animation-delay: -2.5s
+    }
+
+    @keyframes fl {
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    .sb {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 56px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--glass);
+      backdrop-filter: blur(12px)
+    }
+
+    @media(max-width:700px) {
+      .sb {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .sb div {
+      padding: 22px 10px;
+      text-align: center;
+      border-right: 1px solid var(--line)
+    }
+
+    .sb div:last-child {
+      border: 0
+    }
+
+    .sb b {
+      display: block;
+      font-family: Sora, sans-serif;
+      font-size: clamp(32px, 5vw, 50px);
+      letter-spacing: -.04em;
+      background: linear-gradient(135deg, #fff, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .sb span {
+      font-size: 13px;
+      color: var(--mute)
+    }
+
+    .mqw {
+      overflow: hidden;
+      padding: 30px 0;
+      border-block: 1px solid var(--line)
+    }
+
+    .mq {
+      display: flex;
+      width: max-content;
+      animation: mq 30s linear infinite
+    }
+
+    .mq span {
+      font-family: Sora, sans-serif;
+      font-weight: 800;
+      font-size: clamp(38px, 6vw, 72px);
+      letter-spacing: -.03em;
+      color: transparent;
+      -webkit-text-stroke: 1.3px rgba(255, 255, 255, .35);
+      padding: 0 22px;
+      transition: .3s;
+      white-space: nowrap
+    }
+
+    .mq span:hover {
+      color: var(--accent);
+      -webkit-text-stroke-color: var(--accent)
+    }
+
+    .mq i {
+      font-style: normal;
+      color: var(--accent);
+      align-self: center;
+      font-size: 26px
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    section {
+      padding: 90px 0
+    }
+
+    h2 {
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      margin: 0 0 12px
+    }
+
+    h2 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .sub {
+      color: var(--mute);
+      max-width: 560px;
+      margin: 0 0 46px;
+      font-size: 17px
+    }
+
+    .jy {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 60px
+    }
+
+    @media(max-width:860px) {
+      .jy {
+        grid-template-columns: 1fr
+      }
+
+      .jl {
+        display: none
+      }
+    }
+
+    .jl {
+      position: sticky;
+      top: 110px;
+      align-self: start;
+      height: min(480px, 70vh);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(160deg, var(--card), #0b1030);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden
+    }
+
+    .jl::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 92, 255, .5), transparent 70%)
+    }
+
+    .big {
+      position: relative;
+      font-size: clamp(90px, 10vw, 140px);
+      line-height: 1;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif
+    }
+
+    .big.pop {
+      animation: pop .6s cubic-bezier(.2, 1.4, .3, 1)
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.4) rotate(-14deg);
+        opacity: 0
+      }
+    }
+
+    .jc {
+      position: relative;
+      font-family: Sora, sans-serif;
+      color: var(--mute);
+      font-size: 14px
+    }
+
+    .jc b {
+      color: #fff;
+      font-size: 34px
+    }
+
+    .jp {
+      position: relative;
+      font-family: Sora, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      transition: opacity .3s
+    }
+
+    .rail {
+      position: relative;
+      height: 4px;
+      background: var(--line);
+      border-radius: 4px;
+      overflow: hidden
+    }
+
+    .rail i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--brand), var(--cy), var(--accent));
+      transition: width .6s
+    }
+
+    .ch {
+      min-height: 42vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 0 22px 28px;
+      border-left: 2px solid var(--line);
+      opacity: .3;
+      transition: opacity .5s, border-color .5s, transform .5s
+    }
+
+    .ch.on {
+      opacity: 1;
+      border-color: var(--accent);
+      transform: translateX(8px);
+      background: linear-gradient(160deg, #2a1a90, #1b1255);
+      border-radius: 20px;
+      border-left: 3px solid var(--accent);
+      padding: 28px 28px
+    }
+
+    @media(max-width:860px) {
+      .ch {
+        min-height: 0;
+        opacity: 1;
+        margin-bottom: 12px
+      }
+
+      .ch.on {
+        transform: none;
+        background: none;
+        border-radius: 0;
+        padding: 22px 0 22px 28px
+      }
+    }
+
+    .ch .yr {
+      font-family: Sora, sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent)
+    }
+
+    .ch h3 {
+      font-size: clamp(24px, 3vw, 34px);
+      margin: 4px 0 8px;
+      letter-spacing: -.03em;
+      line-height: 1.1
+    }
+
+    .ch p {
+      margin: 0;
+      color: var(--mute);
+      font-size: 16.5px;
+      max-width: 460px
+    }
+
+    .ch .em {
+      font-size: 30px;
+      margin-bottom: 6px;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif
+    }
+
+    @media(min-width:861px) {
+      .ch .em {
+        display: none
+      }
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    @media(max-width:860px) {
+      .bento {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .bt {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: linear-gradient(160deg, var(--card), #0b1030);
+      padding: 26px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: transform .2s, border-color .3s;
+      transform-style: preserve-3d
+    }
+
+    .bt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--x, 50%) var(--y, 0%), rgba(124, 92, 255, .35), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .bt:hover {
+      border-color: rgba(167, 139, 250, .6)
+    }
+
+    .bt:hover::before {
+      opacity: 1
+    }
+
+    .bt>* {
+      position: relative
+    }
+
+    .bt.big2 {
+      grid-column: span 2;
+      grid-row: span 2;
+      min-height: 400px;
+      background: linear-gradient(150deg, #3a2a9e, #1b1650 60%, #0b1030)
+    }
+
+    .bt.w2 {
+      grid-column: span 2
+    }
+
+    @media(max-width:860px) {
+      .bt.big2 {
+        min-height: 300px
+      }
+    }
+
+    .bt .k {
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .bt.big2 .k {
+      font-size: clamp(70px, 10vw, 130px)
+    }
+
+    .bt h3 {
+      margin: 10px 0 4px;
+      font-size: 19px;
+      letter-spacing: -.02em
+    }
+
+    .bt p {
+      margin: 0;
+      color: var(--mute);
+      font-size: 14.5px
+    }
+
+    .bt.big2 p {
+      color: #c9c3ee
+    }
+
+    .ct {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px
+    }
+
+    @media(max-width:860px) {
+      .ct {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .ct div {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 14px;
+      text-align: center;
+      background: var(--glass);
+      transition: .3s
+    }
+
+    .ct div:hover {
+      transform: translateY(-8px) rotate(-1.5deg);
+      border-color: var(--accent);
+      background: rgba(255, 180, 84, .08)
+    }
+
+    .ct i {
+      display: block;
+      font-style: normal;
+      font-size: 56px;
+      line-height: 1.1;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif
+    }
+
+    .ct b {
+      display: block;
+      margin-top: 8px;
+      font-family: Sora, sans-serif
+    }
+
+    .ct span {
+      font-size: 13px;
+      color: var(--mute)
+    }
+
+    .pl {
+      font-family: Sora, sans-serif;
+      font-size: clamp(26px, 4.2vw, 50px);
+      line-height: 1.18;
+      letter-spacing: -.035em;
+      font-weight: 700;
+      max-width: 980px
+    }
+
+    .wd {
+      opacity: .18;
+      transition: opacity .35s, color .35s
+    }
+
+    .wd.lit {
+      opacity: 1
+    }
+
+    .wd.hl.lit {
+      color: var(--accent)
+    }
+
+    .pr {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 50px
+    }
+
+    @media(max-width:860px) {
+      .pr {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .pr div {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: var(--glass);
+      transition: .25s
+    }
+
+    .pr div:hover {
+      transform: translateY(-4px);
+      border-color: var(--cy)
+    }
+
+    .pr i {
+      font-style: normal;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--cy));
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex: none
+    }
+
+    .ai {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 34px
+    }
+
+    .ai span {
+      border: 1px dashed rgba(255, 255, 255, .25);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 600;
+      font-size: 14.5px;
+      transition: .25s
+    }
+
+    .ai span:hover {
+      background: var(--accent);
+      color: #1b1200;
+      border-color: var(--accent)
+    }
+
+    .ai b {
+      width: 100%;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mute)
+    }
+
+    footer {
+      padding: 50px 0 120px;
+      border-top: 1px solid var(--line);
+      color: var(--mute);
+      font-size: 13px;
+      text-align: center
+    }
+
+    footer b {
+      display: block;
+      font-family: Sora, sans-serif;
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 6px
+    }
+
+    .js .rv {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .js .rv.in {
+      opacity: 1;
+      transform: none
+    }
+
+    .js .d1 {
+      transition-delay: .08s
+    }
+
+    .js .d2 {
+      transition-delay: .16s
+    }
+
+    .js .d3 {
+      transition-delay: .24s
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .au,
+      .rg,
+      .fb,
+      .mq {
+        animation: none !important
+      }
+
+      .cl {
+        animation: none;
+        opacity: 1;
+        transform: none
+      }
+
+      .js .rv {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+    }
+
+    /* Chat/call widget styles now live in dr-widgets.css */
+    .gf {
+      margin: 0 auto;
+      width: min(280px, 80%);
+      position: relative;
+      text-align: center
+    }
+
+    .gf::before {
+      content: "";
+      position: absolute;
+      inset: -8px 0 40px;
+      border-radius: 34px;
+      background: conic-gradient(from 0deg, #7c5cff, #22d3ee, #ffb454, #7c5cff);
+      filter: blur(24px);
+      opacity: .35;
+      z-index: -1
+    }
+
+    .gf img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+      border: 1px solid var(--line)
+    }
+
+    .gf figcaption {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--mute)
+    }
+
+    .gf figcaption b {
+      display: block;
+      font-family: Sora, sans-serif;
+      font-size: 18px;
+      color: #fff
+    }
+
+    .pw {
+      display: grid;
+      grid-template-columns: minmax(220px, 290px) 1fr;
+      gap: 56px;
+      align-items: start
+    }
+
+    .pf {
+      margin: 0;
+      position: relative
+    }
+
+    .pf::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 34px;
+      background: conic-gradient(from 0deg, #7c5cff, #22d3ee, #ffb454, #7c5cff);
+      filter: blur(22px);
+      opacity: .35;
+      z-index: -1
+    }
+
+    .pf img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+      border: 1px solid var(--line)
+    }
+
+    @media(max-width:860px) {
+      .pw {
+        grid-template-columns: 1fr;
+        gap: 34px
+      }
+
+      .pf {
+        width: min(240px, 70%);
+        margin: 0 auto
+      }
+    }
+  </style>
+  <script type="module">
+    import { RetellWebClient } from 'https://esm.sh/retell-client-js-sdk';
+    window.RetellWebClient = RetellWebClient;
+  </script>
+</head>
+
+<body>
+  <div id="bar"></div>
+  <nav class="nav"><a class="logo" href="#top">Dr Irfan <span>Vahidy</span></a>
+    <div class="nl"><a class="t" href="#journey">Journey</a><a class="t" href="#achievements">Achievements</a><a
+        class="t" href="#philosophy">Philosophy</a><button class="btn p" style="padding:10px 18px;font-size:14px"
+        onclick="openChat()">💬 Ask AI</button></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="au a1"></div>
+    <div class="au a2"></div>
+    <div class="au a3"></div>
+    <div class="wrap">
+      <div class="hi">
+        <div>
+          <div class="eb">General Practitioner · Gold Coast</div>
+          <h1 class="name" id="nm"><span class="ln2">Dr Irfan</span><span class="ln2 g">Vahidy</span></h1>
+          <p class="tag">36 years of medicine across five countries. Always <span id="rot">listening first</span>.</p>
+          <div class="creds"><span>MBBS</span><span>FRCS
+              (Glasgow)</span><span>FRACGP</span><span>AMC</span><span>English · Urdu</span></div>
+        </div>
+        <div class="phw">
+          <div class="rg"></div><img class="ph" alt="Dr Irfan Vahidy" src="images/drirfan.png" loading="eager">
+        </div>
+      </div>
+      <div class="sb">
+        <div><b data-n="36">0</b><span>years in medicine</span></div>
+        <div><b data-n="5">0</b><span>countries</span></div>
+        <div><b data-n="3">0</b><span>continents</span></div>
+        <div><b data-n="2">0</b><span>languages</span></div>
+      </div>
+  </header>
+
+  <div class="mqw">
+    <div class="mq"><span>PAKISTAN</span><i>✦</i><span>ZIMBABWE</span><i>✦</i><span>SOUTH
+        AFRICA</span><i>✦</i><span>UAE</span><i>✦</i><span>AUSTRALIA</span><i>✦</i><span>PAKISTAN</span><i>✦</i><span>ZIMBABWE</span><i>✦</i><span>SOUTH
+        AFRICA</span><i>✦</i><span>UAE</span><i>✦</i><span>AUSTRALIA</span><i>✦</i></div>
+  </div>
+
+  <section id="journey">
+    <div class="wrap">
+      <h2 class="rv">A career that <em>crossed continents</em></h2>
+      <p class="sub rv">From the University of the Punjab in Lahore to the Gold Coast: scroll through the chapters.</p>
+      <div class="jy">
+        <aside class="jl">
+          <div class="big" id="jbig">🎓</div>
+          <div>
+            <div class="jc"><b id="jn">01</b> / 09</div>
+            <div class="jp" id="jpl">University of the Punjab</div>
+          </div>
+          <div class="rail"><i id="jf"></i></div>
+        </aside>
+        <div>
+          <article class="ch" data-e="🎓" data-p="University of the Punjab">
+            <div class="em">🎓</div><span class="yr">1990</span>
+            <h3>University of the Punjab</h3>
+            <p>Bachelor of Medicine / Bachelor of Surgery at the University of the Punjab, Lahore, Pakistan. The
+              foundation of a 36-year career.</p>
+          </article>
+          <article class="ch" data-e="🇵🇰" data-p="Lahore, Pakistan">
+            <div class="em">🇵🇰</div><span class="yr">Chapter 2</span>
+            <h3>Lahore, Pakistan</h3>
+            <p>Where his medical career began.</p>
+          </article>
+          <article class="ch" data-e="🇿🇼" data-p="Harare, Zimbabwe">
+            <div class="em">🇿🇼</div><span class="yr">Chapter 3</span>
+            <h3>Harare, Zimbabwe</h3>
+            <p>Continued his career in Zimbabwe’s capital.</p>
+          </article>
+          <article class="ch" data-e="🇿🇦" data-p="South Africa">
+            <div class="em">🇿🇦</div><span class="yr">Chapter 4</span>
+            <h3>South Africa</h3>
+            <p>Further hospital and surgical training, including at Johannesburg Hospital.</p>
+          </article>
+          <article class="ch" data-e="🇦🇪" data-p="Dubai, UAE">
+            <div class="em">🇦🇪</div><span class="yr">Chapter 5</span>
+            <h3>Dubai, UAE</h3>
+            <p>Practised medicine in the Gulf, adding to an international career.</p>
+          </article>
+          <article class="ch" data-e="🇦🇺" data-p="Richmond, Australia">
+            <div class="em">🇦🇺</div><span class="yr">Chapter 6</span>
+            <h3>Richmond, Australia</h3>
+            <p>Began his Australian career, including time at Gosford Hospital.</p>
+          </article>
+          <article class="ch" data-e="📜" data-p="AMC Certificate">
+            <div class="em">📜</div><span class="yr">2008</span>
+            <h3>AMC Certificate</h3>
+            <p>Australian Medical Council, Australia.</p>
+          </article>
+          <article class="ch" data-e="🏅" data-p="Fellowship of the RACGP">
+            <div class="em">🏅</div><span class="yr">2012</span>
+            <h3>Fellowship of the RACGP</h3>
+            <p>FRACGP, The Royal Australian College of General Practitioners.</p>
+          </article>
+          <article class="ch" data-e="📍" data-p="Carrara, Gold Coast">
+            <div class="em">📍</div><span class="yr">Today</span>
+            <h3>Carrara, Gold Coast</h3>
+            <p>General Practitioner at Emerald Lakes Medical Clinic.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements" style="padding-top:30px">
+    <div class="wrap">
+      <h2 class="rv">Achievements & <em>qualifications</em></h2>
+      <p class="sub rv">Trained in Pakistan, certified and fellowed in Australia.</p>
+      <div class="bento">
+        <div class="bt big2 rv"><span class="k">2012</span>
+          <h3>Fellowship, FRACGP</h3>
+          <p>The Royal Australian College of General Practitioners, Australia.</p>
+        </div>
+        <div class="bt rv d1"><span class="k">2008</span>
+          <h3>AMC Certificate</h3>
+          <p>Australian Medical Council</p>
+        </div>
+        <div class="bt rv d2"><span class="k">1990</span>
+          <h3>MBBS</h3>
+          <p>University of the Punjab Lahore</p>
+        </div>
+        <div class="bt rv d1"><span class="k">FRCS</span>
+          <h3>Glasgow</h3>
+          <p>Fellow of the Royal College of Surgeons</p>
+        </div>
+        <div class="bt rv d2"><span class="k">2</span>
+          <h3>Languages</h3>
+          <p>English and Urdu</p>
+        </div>
+        <div class="bt w2 rv"><span class="k">Surgical training</span>
+          <h3>South Africa</h3>
+          <p>Including Johannesburg Hospital</p>
+        </div>
+        <div class="bt w2 rv d1"><span class="k">Gosford Hospital</span>
+          <h3>Australia</h3>
+          <p>Before completing Australian GP training</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <h2 class="rv">Five countries, <em>one doctor</em></h2>
+      <p class="sub rv">Experience caring for people from many different backgrounds.</p>
+      <div class="ct">
+        <div class="rv"><i>🇵🇰</i><b>Pakistan</b><span>Lahore</span></div>
+        <div class="rv d1"><i>🇿🇼</i><b>Zimbabwe</b><span>Harare</span></div>
+        <div class="rv d2"><i>🇿🇦</i><b>South Africa</b><span>Johannesburg</span></div>
+        <div class="rv d3"><i>🇦🇪</i><b>UAE</b><span>Dubai</span></div>
+        <div class="rv d3"><i>🇦🇺</i><b>Australia</b><span>Richmond · Carrara</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="philosophy">
+    <div class="wrap">
+      <div class="pw">
+        <figure class="pf rv"><img src="images/drirfanphilosophy.jpeg" alt="Dr Irfan Vahidy – his philosophy"
+            loading="lazy"></figure>
+        <div>
+          <h2 class="rv">His <em>philosophy</em></h2>
+          <p class="sub rv">In his own approach to general practice.</p>
+          <p class="pl" id="pl">He believes in <span class="hl">listening carefully</span> to patients, <span
+              class="hl">explaining conditions in simple terms</span>, and working together to build a plan that suits
+            each person.</p>
+
+        </div>
+
+
+      </div>
+      <div class="pr">
+        <div class="rv"><i>✓</i>Comprehensive and personalised healthcare</div>
+        <div class="rv d1"><i>✓</i>Preventive health and screening</div>
+        <div class="rv d2"><i>✓</i>Ongoing and chronic condition management</div>
+        <div class="rv"><i>✓</i>Women’s and men’s health</div>
+        <div class="rv d1"><i>✓</i>Support through acute illness</div>
+        <div class="rv d2"><i>✓</i>Long-term relationships with families</div>
+      </div>
+      <div class="ai rv"><b>Areas of interest</b><span>General medicine</span><span>Childhood health</span><span>Skin
+          checks</span><span>Chronic diseases</span><span>Minor procedures</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap"><b>Dr Irfan Ahmad Vahidy</b>MBBS · FRCS (Glasgow) · FRACGP<br>Emerald Lakes Medical Clinic,
+      Carrara QLD<br><br>This website shares professional background only and is not medical advice. In an emergency
+      call 000.</div>
+  </footer>
+
+  <div id="chat" role="dialog" aria-label="AI assistant chat" style="display:none">
+  </div>
+
+  <script>
+    /* Site-wide animations and scroll effects */
+    document.documentElement.classList.add('js');
+    const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, Q = s => document.querySelector(s), QA = s => document.querySelectorAll(s);
+    (function () { const nm = Q('#nm'); let i = 0; nm.querySelectorAll('.ln2').forEach(l => { const t = l.textContent; l.textContent = ''; t.split('').forEach(c => { const s = document.createElement('span'); s.className = 'cl'; s.style.setProperty('--i', i++); s.textContent = c === ' ' ? '\u00a0' : c; l.appendChild(s) }) }) })();
+    const barEl = Q('#bar');
+    addEventListener('scroll', () => { const d = document.documentElement.scrollHeight - innerHeight; barEl.style.width = (d > 0 ? scrollY / d * 100 : 0) + '%'; wordFill() }, { passive: true });
+    const rotEl = Q('#rot'), ph = ['listening first', 'explaining simply', 'planning together']; let pi = 0;
+    if (!RM) setInterval(() => { rotEl.classList.add('out'); setTimeout(() => { pi = (pi + 1) % ph.length; rotEl.textContent = ph[pi]; rotEl.classList.remove('out') }, 350) }, 2600);
+    function countUp(el) { const n = +el.dataset.n, s = performance.now(); (function f(t) { const p = Math.min((t - s) / 1100, 1); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f) })(s) }
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.dataset.n) countUp(e.target); io.unobserve(e.target) } }), { threshold: .15 }); QA('.rv,[data-n]').forEach(el => io.observe(el)) } else { QA('.rv').forEach(e => e.classList.add('in')); QA('[data-n]').forEach(e => e.textContent = e.dataset.n) }
+    const chs = [...QA('.ch')], jbig = Q('#jbig'), jn = Q('#jn'), jpl = Q('#jpl'), jf = Q('#jf'); let cur = -1;
+    function setCh(i) { if (i === cur) return; cur = i; chs.forEach((c, k) => c.classList.toggle('on', k === i)); jbig.textContent = chs[i].dataset.e; jbig.classList.remove('pop'); void jbig.offsetWidth; jbig.classList.add('pop'); jn.textContent = String(i + 1).padStart(2, '0'); jpl.textContent = chs[i].dataset.p; jf.style.width = ((i + 1) / chs.length * 100) + '%' }
+    if ('IntersectionObserver' in window) { const jo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setCh(chs.indexOf(e.target)) }), { rootMargin: '-42% 0px -42% 0px' }); chs.forEach(c => jo.observe(c)) }
+    setCh(0);
+    QA('.bt').forEach(c => { c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty('--x', x * 100 + '%'); c.style.setProperty('--y', y * 100 + '%'); if (!RM) c.style.transform = 'perspective(800px) rotateY(' + ((x - .5) * 8) + 'deg) rotateX(' + ((.5 - y) * 8) + 'deg) translateY(-4px)' }); c.addEventListener('pointerleave', () => { c.style.transform = '' }) });
+    const pl = Q('#pl'); const words = [];
+    (function () { function walk(n, hl) { [...n.childNodes].forEach(ch => { if (ch.nodeType === 3) { const f = document.createDocumentFragment(); ch.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) { f.appendChild(document.createTextNode(w)); return } const s = document.createElement('span'); s.className = 'wd' + (hl ? ' hl' : ''); s.textContent = w; words.push(s); f.appendChild(s) }); ch.replaceWith(f) } else if (ch.nodeType === 1) { walk(ch, ch.classList.contains('hl') || hl) } }) } walk(pl, false) })();
+    function wordFill() { if (!words.length) return; const r = pl.getBoundingClientRect(), p = Math.min(Math.max((innerHeight * .85 - r.top) / (r.height + innerHeight * .25), 0), 1), n = Math.round(p * words.length * 1.1); words.forEach((w, i) => w.classList.toggle('lit', i < n)) }
+    wordFill();
+    const heroEl = Q('.hero');
+    if (!RM) heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); heroEl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); heroEl.style.setProperty('--my', (e.clientY - r.top) + 'px') });
+  </script>
+  <script src="dr-chat-widget.js"></script>
+</body>
+
+</html>
