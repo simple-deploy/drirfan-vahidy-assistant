@@ -4,7 +4,7 @@
  * Text chat:
  *   1. Answers questions about Dr Irfan from site knowledge base
  *   2. Answers medical / general health questions from expanded medical KB
- *   3. Falls back to Gemini gemini-3.1-flash-lite for any other topic
+ *   3. Falls back to Gemini via Google Apps Script proxy for any other topic
  *
  * Voice calls: Retell AI SDK (key & agent configured below).
  * Styled by dr-widgets.css.
@@ -20,19 +20,9 @@
   var CLINIC_PHONE = '(07) 5594 5551';
 
   /*
-   * Gemini API key for general questions (free – get yours in 30 sec at
-   * https://aistudio.google.com/app/apikey  → "Create API key" → copy
-   * Paste it below, replacing the empty string.
+   * Google Apps Script web app proxy URL (holds Gemini API key & model securely).
    */
-  var GEMINI_KEY = 'AQ.Ab8RN6LeKNrOxnlgV4CXK00LZ4muP8bLzlMotc8qTK71Zlhg4A';
-  var GEMINI_MODELS = [
-    'gemini-3.5-flash-lite',
-    'gemini-flash-lite-latest',
-    'gemini-3.1-flash-lite-preview',
-    'gemini-3.6-flash',
-    'gemini-3.1-flash-lite',
-    'gemini-flash-latest'
-  ];
+  var GEMINI_PROXY_URL = 'https://script.google.com/macros/s/AKfycbzXW2HzAfeMlR7RRjW4d_towoMsCd7Zc9zd9yRq9iZbq4RMtDUxnuNxGhbTVo0__wNm-A/exec';
 
   /* ----------------------------------------------------------------
      ABOUT DR IRFAN – site knowledge base
@@ -405,77 +395,41 @@
   }
 
   /* ----------------------------------------------------------------
-     GEMINI  API  (for website Q&A + general ChatGPT-like questions)
+     GEMINI  PROXY  (via Google Apps Script — key & model kept server-side)
   ---------------------------------------------------------------- */
   async function askGemini(userMsg, rawHistory) {
-    var SYSTEM =
-      'You are a friendly, intelligent AI assistant on Dr Irfan Ahmad Vahidy\'s website (acting like ChatGPT for general questions, and answering accurately from Dr Irfan\'s website info when asked about him).\n\n' +
-      'WEBSITE KNOWLEDGE ABOUT DR IRFAN VAHIDY:\n' +
-      '- Full Name: Dr Irfan Ahmad Vahidy\n' +
-      '- Role: General Practitioner (GP) at Emerald Lakes Medical Clinic, Carrara, Gold Coast, Queensland, Australia (Phone: ' + CLINIC_PHONE + ')\n' +
-      '- Experience: 36 years in medicine across 5 countries and 3 continents; speaks 2 languages (English and Urdu).\n' +
-      '- Qualifications & Milestones: MBBS from University of the Punjab, Lahore (1990); FRCS (Fellow of the Royal College of Surgeons, Glasgow); Surgical training in South Africa including Johannesburg Hospital; Australian career starting in Richmond & Gosford Hospital; AMC Certificate (2008); Fellowship of the RACGP / FRACGP (2012).\n' +
-      '- Career Journey (9 chapters): (1) 1990 MBBS University of the Punjab, Lahore; (2) Lahore, Pakistan; (3) Harare, Zimbabwe; (4) South Africa (Johannesburg Hospital); (5) Dubai, UAE; (6) Richmond & Gosford Hospital, Australia; (7) 2008 AMC Certificate; (8) 2012 FRACGP Fellowship; (9) Today at Emerald Lakes Medical Clinic, Carrara, Gold Coast.\n' +
-      '- Philosophy: Believes in listening carefully to patients, explaining conditions in simple terms, and working together to build a plan that suits each person.\n' +
-      '- Care & Areas of Interest: Comprehensive and personalised healthcare, preventive health and screening, ongoing and chronic condition management, women\'s and men\'s health, support through acute illness, long-term relationships with families, general medicine, childhood health, skin checks, chronic diseases, minor procedures.\n\n' +
-      'RULES:\n' +
-      '1. If the user asks about Dr Irfan Vahidy, his background, career, qualifications, clinic, or services, answer using the website facts above.\n' +
-      '2. For any other question (medical, general knowledge, tech, pets, everyday questions, etc.), answer helpfully, clearly, and naturally like ChatGPT — do NOT force it back to Emerald Lakes Medical Clinic unless relevant.\n' +
-      '3. For personal health/medical questions, provide accurate general educational information and add a brief reminder to consult a doctor (such as Dr Irfan or their GP) for personal medical advice.\n' +
-      '4. Keep responses clear, well-structured, and concise (around 60-200 words unless more detail is asked). Avoid excessive markdown formatting.';
-
-    // Build contents starting from the first user message
-    var mapped = (rawHistory || []).map(function (m) {
-      return { role: m.role === 'usr' ? 'user' : 'model', parts: [{ text: m.text }] };
+    var recentHistory = (rawHistory || []).slice(-8).map(function (m) {
+      return { role: m.role === 'usr' ? 'user' : 'model', text: m.text };
     });
-    var firstUserIdx = -1;
-    for (var i = 0; i < mapped.length; i++) {
-      if (mapped[i].role === 'user') { firstUserIdx = i; break; }
-    }
-    var contents = firstUserIdx >= 0 ? mapped.slice(firstUserIdx).slice(-8) : [];
-    contents.push({ role: 'user', parts: [{ text: userMsg }] });
 
-    var lastErr = null;
-    for (var m = 0; m < GEMINI_MODELS.length; m++) {
-      var model = GEMINI_MODELS[m];
-      var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + GEMINI_KEY;
-      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 18000) : null;
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
 
-      try {
-        var resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: ctrl ? ctrl.signal : undefined,
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: SYSTEM }] },
-            contents: contents,
-            generationConfig: { maxOutputTokens: 600, temperature: 0.7 }
-          })
-        });
-        if (timer) clearTimeout(timer);
+    try {
+      // Use text/plain to avoid CORS preflight (OPTIONS) on Google Apps Script web apps
+      var resp = await fetch(GEMINI_PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({
+          message: userMsg,
+          history: recentHistory
+        })
+      });
+      if (timer) clearTimeout(timer);
 
-        if (!resp.ok) {
-          var errBody = await resp.json().catch(function () { return {}; });
-          lastErr = new Error((errBody.error && errBody.error.message) || 'HTTP ' + resp.status);
-          // Retry next model on 404 / 429 / 500 / 503
-          if (resp.status === 404 || resp.status === 429 || resp.status >= 500) continue;
-          throw lastErr;
-        }
-
-        var d = await resp.json();
-        var text = d.candidates && d.candidates[0] && d.candidates[0].content &&
-          d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text;
-        if (text) return text.trim();
-      } catch (err) {
-        if (timer) clearTimeout(timer);
-        lastErr = err;
-        // Try next model on network/abort/transient failure
-        continue;
+      var d = await resp.json().catch(function () { return {}; });
+      if (!resp.ok || d.success === false) {
+        throw new Error(d.error || 'HTTP ' + resp.status);
       }
-    }
 
-    throw lastErr || new Error('All models failed');
+      var text = typeof d.reply === 'string' ? d.reply.trim() : '';
+      if (!text) throw new Error('Empty response from AI');
+      return text;
+    } catch (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    }
   }
 
   /* ----------------------------------------------------------------
@@ -507,12 +461,10 @@
     modal.setAttribute('aria-modal', 'true');
     modal.innerHTML =
       '<div class="drw-call-box">' +
-      '<div class="drw-call-avatar" id="drw-call-avatar">' +
-      '<img src="images/drirfan.png" alt="Dr Irfan Vahidy" onerror="this.style.display=\'none\';this.parentElement.textContent=\'🩺\'">' +
-      '</div>' +
-      '<h3>Dr Irfan Vahidy</h3>' +
-      '<div class="drw-call-subtitle">AI Assistant · Emerald Lakes Medical</div>' +
-      '<div id="drw-call-status">Ready to assist you 24/7.</div>' +
+
+      '<h4>Automated AI Wellbeing & Information Guide (Not Dr. Irfan Vahidy)</h4>' +
+      '<div class="drw-call-subtitle">This automated AI provides general wellbeing and relaxation guidance only. It does not provide medical advice, diagnosis, or treatment Not for emergencies. In an emergency, call 000 (Australia). For crisis support, call Lifeline on 13 11 14.</div>' +
+      '<div id="drw-call">“Do not share your name, Medicare number, or personal medical details during this call”</div>' +
       '<div class="drw-call-actions">' +
       '<button class="drw-cb-btn drw-cb-btn-primary" id="drw-start-btn">📞 Start Voice Call</button>' +
       '<button class="drw-cb-btn drw-cb-btn-danger"  id="drw-end-btn" style="display:none">🚫 End Call</button>' +
@@ -680,8 +632,8 @@
       }
     }
 
-    // 3. Gemini AI (answers nuanced site questions, medical questions, and general ChatGPT-style queries)
-    if (!GEMINI_KEY) {
+    // 3. Gemini AI via Google Apps Script proxy
+    if (!GEMINI_PROXY_URL) {
       var offlineMed = matchMedical(t);
       if (offlineMed) { addMsg(offlineMed, 'sys'); return; }
       addMsg(
