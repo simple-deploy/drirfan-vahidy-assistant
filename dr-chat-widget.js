@@ -462,10 +462,9 @@
     panel.setAttribute('role', 'complementary');
     panel.innerHTML =
       '<div class="drw-cp-head">' +
-      '<div class="drw-cp-head-avatar"><img src="images/drirfan.png" alt="Dr Irfan" onerror="this.style.display=\'none\'"></div>' +
       '<div class="drw-cp-head-info">' +
       '<div class="drw-cp-title">AI Agent</div>' +
-      '<div class="drw-cp-sub">Dr Irfan Vahidy · Ask anything — medical or general</div>' +
+      '<div class="drw-cp-sub">Ask anything — medical or general</div>' +
       '</div>' +
       '<button class="drw-cp-close" id="drw-chat-close">&times;</button>' +
       '</div>' +
@@ -577,12 +576,8 @@
 
   function seedWelcome() {
     addMsg(
-      'Hi! I\'m the AI Agent for Dr Irfan Vahidy. I can answer:\n' +
-      '• Questions about Dr Irfan Vahidy and his career\n' +
-      '• Medical & health questions (Mental health, breathing techniques and more...)\n' +
-      '• Any general question — just ask!\n\n' +
-      'What would you like to know?',
-      'sys'
+      'Hi! I’m an Automated AI Wellbeing & Information Guide (Not Dr. Irfan Vahidy).\n' +
+      'General wellbeing & career information only — not medical advice. Please don’t share personal health details. In an emergency, call 000 (Australia) or Lifeline on 13 11 14.”\n'
     );
     setOpts([
       '👨‍⚕️ Who is Dr Irfan?',
