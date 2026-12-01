@@ -1,4 +1,4 @@
-/* Dr Irfan: AI text assistant + Retell web voice assistant */
+/* Dr Irfan Vahidy: AI Agent text & Retell web voice agent */
 (function () {
   'use strict';
 
@@ -24,24 +24,24 @@
   function drReply(text) {
     var t = text.toLowerCase();
     if (/emergency|chest pain|trouble breathing|stroke|severe bleeding|self-harm/i.test(t)) {
-      return 'If this is an emergency, call 000 immediately. This assistant cannot provide emergency care.';
+      return 'If this is an emergency, call 000 immediately. This AI Agent cannot provide emergency care.';
     }
     if (/phone|call|number|contact|ring/i.test(t)) {
-      return 'Emerald Lakes Medical Clinic can be reached on (07) 5594 5551.';
+      return 'For personal medical enquiries or appointments, please consult a qualified doctor or GP.';
     }
     if (/address|location|where|clinic/i.test(t)) {
-      return 'Dr Irfan Vahidy practises at Emerald Lakes Medical Clinic in Carrara, Gold Coast.';
+      return 'Dr Irfan Vahidy is a General Practitioner on the Gold Coast, Australia.';
     }
     if (/qualification|mbbs|frcs|fracgp|trained|degree/i.test(t)) {
       return 'Dr Vahidy holds MBBS, FRCS (Glasgow), and FRACGP qualifications. He trained at the University of the Punjab and gained experience across Pakistan, Zimbabwe, South Africa, the UAE, and Australia.';
     }
     if (/language|urdu|english/i.test(t)) return 'Dr Vahidy speaks English and Urdu.';
     if (/experience|career|country|countries/i.test(t)) return 'Dr Vahidy has 36 years of medical experience across five countries and three continents.';
-    if (/appointment|booking|book|visit/i.test(t)) return 'To request an appointment, please call Emerald Lakes Medical Clinic on (07) 5594 5551.';
+    if (/appointment|booking|book|visit/i.test(t)) return 'This AI Agent shares general information only. Please consult a qualified GP for appointments or personal medical advice.';
     if (/interest|special|service|health/i.test(t)) return 'His interests include general medicine, childhood health, skin checks, chronic diseases, preventive care, and minor procedures.';
     if (/thank|thanks/i.test(t)) return 'You’re welcome.';
-    if (/^hi\b|^hello|^hey/i.test(t)) return 'Hello! I can help with Dr Vahidy’s background, qualifications, clinic location, and appointments.';
-    return 'I can help with Dr Vahidy’s experience, qualifications, languages, clinic location, and appointments. Please call (07) 5594 5551 for clinical enquiries. For medical advice, consult a qualified doctor.';
+    if (/^hi\b|^hello|^hey/i.test(t)) return 'Hello! I’m the AI Agent for Dr Irfan Vahidy. I can help with his background, qualifications, and general information.';
+    return 'I’m the AI Agent for Dr Irfan Vahidy and can help with his experience, qualifications, languages, and general information. For medical advice, consult a qualified doctor.';
   }
 
   function sendText(text) {
@@ -59,7 +59,7 @@
     chat.classList.add('on');
     if (!greeted) {
       greeted = true;
-      addMessage('assistant', 'Hi! I’m the AI assistant for Dr Irfan Vahidy’s website. I can help with his background, qualifications, clinic information, and appointments.');
+      addMessage('assistant', 'Hi! I’m the AI Agent for Dr Irfan Vahidy. I can help with his background, qualifications, and general information.');
     }
     setTimeout(function () { var input = el('cin'); if (input) input.focus(); }, 50);
   }
@@ -87,7 +87,7 @@
 
     if (location.protocol === 'file:') {
       setCallState('Please serve this page via HTTP for microphone access.', '');
-      if (el('ctx')) el('ctx').textContent = 'You can also call (07) 5594 5551.';
+      if (el('ctx')) el('ctx').textContent = 'Please try again over HTTP or HTTPS.';
       return;
     }
 
@@ -110,7 +110,7 @@
         callActive = true;
         setCallState('Live — speak naturally', 'listen');
       });
-      retellClient.on('agent_start_talking', function () { setCallState('Assistant speaking…', 'speak'); });
+      retellClient.on('agent_start_talking', function () { setCallState('AI Agent speaking…', 'speak'); });
       retellClient.on('agent_stop_talking', function () { if (callActive) setCallState('Listening…', 'listen'); });
       retellClient.on('update', function (update) {
         if (update && update.transcript && el('ctx')) el('ctx').textContent = update.transcript;
@@ -123,7 +123,7 @@
       retellClient.on('error', function () {
         callActive = false;
         setCallState('Connection lost', '');
-        if (el('ctx')) el('ctx').textContent = 'Please try again or call (07) 5594 5551.';
+        if (el('ctx')) el('ctx').textContent = 'Please try again shortly.';
       });
 
       await retellClient.startCall({
@@ -134,7 +134,7 @@
       });
     } catch (err) {
       setCallState('Unable to start voice call', '');
-      if (el('ctx')) el('ctx').textContent = 'Please check your microphone and connection, or call (07) 5594 5551.';
+      if (el('ctx')) el('ctx').textContent = 'Please check your microphone and connection.';
     }
   }
 
@@ -173,7 +173,7 @@
   var chips = el('chips');
   if (chips) {
     chips.innerHTML = '';
-    ['Dr Vahidy’s experience', 'Qualifications', 'Clinic location', 'Book an appointment'].forEach(function (q) {
+    ['Dr Vahidy’s experience', 'Qualifications', 'Languages', 'Areas of interest'].forEach(function (q) {
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = q;

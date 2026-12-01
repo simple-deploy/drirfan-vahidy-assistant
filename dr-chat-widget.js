@@ -1,8 +1,8 @@
 /**
- * Dr Irfan Vahidy – Chat & Voice Widget (dr-chat-widget.js)
+ * Dr Irfan Vahidy – Chat & Voice AI Agent (dr-chat-widget.js)
  *
  * Text chat:
- *   1. Answers questions about Dr Irfan from site knowledge base
+ *   1. Answers questions about Dr Irfan Vahidy from site knowledge base
  *   2. Answers medical / general health questions from expanded medical KB
  *   3. Falls back to Gemini via Google Apps Script proxy for any other topic
  *
@@ -17,7 +17,6 @@
   ---------------------------------------------------------------- */
   var RETELL_API_KEY = 'key_9d29f6e0a260f3f98eaa2347475c';
   var RETELL_AGENT_ID = 'agent_c584911d3b227e541ad614a8e5';
-  var CLINIC_PHONE = '(07) 5594 5551';
 
   /*
    * Google Apps Script web app proxy URL (holds Gemini API key & model securely).
@@ -29,10 +28,9 @@
   ---------------------------------------------------------------- */
   var SITE_KB = {
     about:
-      'Dr Irfan Ahmad Vahidy is a General Practitioner at Emerald Lakes ' +
-      'Medical Clinic, Carrara, Gold Coast QLD. He has 36 years of ' +
-      'international medical experience across five countries: Pakistan, ' +
-      'Zimbabwe, South Africa, UAE and Australia. He consults in both ' +
+      'Dr Irfan Ahmad Vahidy is a General Practitioner on the Gold Coast, QLD. ' +
+      'He has 36 years of international medical experience across five countries: ' +
+      'Pakistan, Zimbabwe, South Africa, UAE and Australia. He consults in both ' +
       'English and Urdu.',
 
     qualifications:
@@ -49,11 +47,10 @@
       '🇿🇦 South Africa (Johannesburg) – surgical training\n' +
       '🇦🇪 UAE (Dubai) – general practice in the Gulf\n' +
       '🇦🇺 Australia – Gosford Hospital → AMC (2008) → FRACGP (2012) → ' +
-      'now at Emerald Lakes Medical Clinic, Carrara, Gold Coast',
+      'General Practitioner on the Gold Coast',
 
     services:
-      'Dr Irfan offers comprehensive general practice at Emerald Lakes ' +
-      'Medical Clinic including:\n' +
+      'Dr Irfan\'s areas of general practice include:\n' +
       '• General medicine & preventive health\n' +
       '• Chronic disease management (diabetes, hypertension, heart disease)\n' +
       '• Women\'s and men\'s health\n' +
@@ -68,16 +65,9 @@
       'that suits each person. He values long-term relationships and ' +
       'personalised, comprehensive healthcare.',
 
-    contact:
-      'Emerald Lakes Medical Clinic\n' +
-      'Location: Carrara, Gold Coast QLD, Australia\n' +
-      'Phone: ' + CLINIC_PHONE + '\n\n' +
-      'For appointments please call the clinic. Dr Irfan also offers a ' +
-      '24/7 AI voice assistant – click "AI call" below.',
-
     languages:
-      'Dr Irfan consults in both English and Urdu, making him an excellent ' +
-      'choice for Urdu-speaking patients on the Gold Coast.'
+      'Dr Irfan consults in both English and Urdu, making him accessible ' +
+      'to both English- and Urdu-speaking patients.'
   };
 
   /* ----------------------------------------------------------------
@@ -100,8 +90,8 @@
         'diabetes, previous heart attack.\n\n' +
         'Treatment includes medication (ACE inhibitors, beta-blockers, ' +
         'diuretics), lifestyle changes, and regular monitoring.\n\n' +
-        '👨‍⚕️ Dr Irfan manages chronic conditions including heart disease at ' +
-        'Emerald Lakes Medical Clinic. Call ' + CLINIC_PHONE + ' to book.'
+        '👨‍⚕️ Dr Irfan manages chronic conditions including heart disease. ' +
+        'Please consult Dr Irfan or a qualified GP for personal medical advice.'
     },
     {
       keys: /heart.?attack|myocardial|mi\b|ami\b/i,
@@ -116,7 +106,7 @@
         '• Cold sweat, nausea, or light-headedness\n\n' +
         '⚠️ Call 000 immediately if you suspect a heart attack.\n\n' +
         '👨‍⚕️ For ongoing cardiac health, Dr Irfan provides chronic disease ' +
-        'management at Emerald Lakes Medical Clinic, Carrara. Call ' + CLINIC_PHONE
+        'management as part of general practice.'
     },
     {
       keys: /diabetes|diabetic|blood.?sugar|glucose|type.?2|type.?1|hba1c|insulin/i,
@@ -133,7 +123,7 @@
         'Management: healthy diet, exercise, medication (tablets or insulin), ' +
         'regular HbA1c checks.\n\n' +
         '👨‍⚕️ Chronic disease management, including diabetes care, is one of ' +
-        'Dr Irfan\'s core services. Call ' + CLINIC_PHONE + ' to book.'
+        'Dr Irfan\'s core areas of interest. Please consult a GP for personal care.'
     },
     {
       keys: /high.?blood.?pressure|hypertension|blood.?pressure|bp\b|systolic|diastolic/i,
@@ -147,7 +137,7 @@
         'Treatment: lifestyle changes (diet low in salt, exercise, reduce ' +
         'alcohol) and/or medication.\n\n' +
         '👨‍⚕️ Dr Irfan monitors and manages blood pressure as part of ongoing ' +
-        'chronic disease care. Call ' + CLINIC_PHONE + ' for an appointment.'
+        'chronic disease care. Please consult a GP for an individual assessment.'
     },
     {
       keys: /cholesterol|lipid|triglyceride|ldl|hdl|statin/i,
@@ -159,7 +149,7 @@
         'High cholesterol usually has no symptoms – diagnosed by a blood test.\n\n' +
         'Management: diet (reduce saturated fats), exercise, statins if needed.\n\n' +
         '👨‍⚕️ Dr Irfan provides cholesterol screening and management. ' +
-        'Call ' + CLINIC_PHONE + '.'
+        'Please consult a GP for personal testing and advice.'
     },
     {
       keys: /breathing.?technique|breathwork|deep.?breath|diaphragmatic|box.?breath|4.?7.?8|pranayama|mindful.?breath/i,
@@ -183,8 +173,8 @@
         '4. Pursed Lip Breathing (for COPD/anxiety):\n' +
         '   • Inhale through nose for 2 counts\n' +
         '   • Exhale through pursed lips for 4 counts\n\n' +
-        '👨\u200d⚕️ Dr Irfan can assess breathing difficulties and provide ' +
-        'personalised advice. Call ' + CLINIC_PHONE + '.'
+        '👨‍⚕️ Please consult Dr Irfan or a qualified GP for personalised ' +
+        'advice on breathing difficulties.'
     },
     {
       keys: /asthma|inhaler|bronch|wheez|puffer/i,
@@ -198,7 +188,7 @@
         'Treatment: reliever inhalers (short-acting), preventer inhalers ' +
         '(corticosteroids), avoiding triggers.\n\n' +
         '👨‍⚕️ Dr Irfan provides ongoing management for respiratory conditions ' +
-        'at Emerald Lakes Medical Clinic. Call ' + CLINIC_PHONE + '.'
+        'in general practice. Please consult a GP for an asthma action plan.'
     },
     {
       keys: /stroke|tia|transient.?ischaemic|cerebrovascular/i,
@@ -228,8 +218,8 @@
         '• Colour – multiple colours or uneven distribution\n' +
         '• Diameter – larger than 6mm\n' +
         '• Evolution – changing in size, shape or colour\n\n' +
-        '👨‍⚕️ Skin checks are one of Dr Irfan\'s areas of interest at Emerald ' +
-        'Lakes Medical Clinic. Call ' + CLINIC_PHONE + ' to book your check.'
+        '👨‍⚕️ Skin checks are one of Dr Irfan\'s areas of interest. ' +
+        'Please consult a GP to arrange a thorough skin check.'
     },
     {
       keys: /menopause|menstrual|period|pcos|reproductive|gynaec|fertility|pregnancy|antenatal/i,
@@ -242,8 +232,8 @@
         '• Breast checks\n' +
         '• Pap smears and cervical screening\n' +
         '• Antenatal care and pregnancy support\n\n' +
-        '👨‍⚕️ To discuss any women\'s health concern with Dr Irfan, call ' +
-        CLINIC_PHONE + '.'
+        '👨‍⚕️ Please consult Dr Irfan or a qualified GP to discuss any ' +
+        'women\'s health concern.'
     },
     {
       keys: /prostate|testosterone|erectile|impotence|men.?health|male.?health/i,
@@ -256,8 +246,8 @@
         '• Cardiovascular risk assessment\n' +
         '• Mental health in men\n' +
         '• Preventive health checks\n\n' +
-        '👨‍⚕️ Call ' + CLINIC_PHONE + ' to book a men\'s health consultation ' +
-        'with Dr Irfan at Emerald Lakes Medical Clinic.'
+        '👨‍⚕️ Please consult Dr Irfan or a qualified GP for a personalised ' +
+        'men\'s health consultation.'
     },
     {
       keys: /anxiety|depression|mental.?health|stress|panic|ptsd|bipolar|schizophrenia/i,
@@ -271,21 +261,20 @@
         '• PTSD\n\n' +
         'If you\'re in crisis, call Lifeline 13 11 14 or Beyond Blue 1300 22 4636.\n\n' +
         '👨‍⚕️ Dr Irfan takes a holistic approach to patient wellbeing. ' +
-        'Book a mental health care plan at Emerald Lakes Medical Clinic, ' +
-        CLINIC_PHONE + '.'
+        'Please speak with a GP about a mental health care plan.'
     },
     {
       keys: /vaccine|vaccination|immunis|flu.?shot|covid|booster/i,
       answer:
         '💉 Vaccinations & Immunisations\n\n' +
-        'Dr Irfan\'s clinic provides a range of vaccinations including:\n' +
+        'General practices provide a range of vaccinations including:\n' +
         '• Annual influenza (flu) vaccine\n' +
         '• COVID-19 boosters\n' +
         '• Travel vaccinations\n' +
         '• Childhood immunisation schedule\n' +
         '• Shingles (Zostavax) for over 60s\n\n' +
-        '👨‍⚕️ Call Emerald Lakes Medical Clinic on ' + CLINIC_PHONE +
-        ' to check what vaccinations are due or needed.'
+        '👨‍⚕️ Please consult Dr Irfan or a qualified GP to check what ' +
+        'vaccinations are due or recommended for you.'
     },
     {
       keys: /weight|obesity|bmi|overweight|diet|nutrition|lose weight/i,
@@ -299,7 +288,7 @@
         '• Good sleep\n' +
         '• Managing stress\n\n' +
         '👨‍⚕️ Dr Irfan can develop a personalised weight management and ' +
-        'preventive health plan. Call ' + CLINIC_PHONE + '.'
+        'preventive health plan. Please consult a GP for tailored advice.'
     },
     {
       keys: /arthritis|joint.?pain|osteo|gout|rheumat/i,
@@ -313,7 +302,7 @@
         'Management: pain relief (paracetamol, NSAIDs), physiotherapy, ' +
         'exercise, weight management, and in some cases specialist referral.\n\n' +
         '👨‍⚕️ Dr Irfan manages chronic musculoskeletal conditions. ' +
-        'Call ' + CLINIC_PHONE + '.'
+        'Please consult a GP for personal diagnosis and treatment.'
     },
     {
       keys: /kidney|renal|ckd|urinary|uti|bladder|urination/i,
@@ -326,7 +315,7 @@
         'UTIs are treated with antibiotics. Kidney disease is managed with ' +
         'diet, blood pressure control, and monitoring.\n\n' +
         '👨‍⚕️ Dr Irfan provides assessment and management of kidney and ' +
-        'urinary conditions. Call ' + CLINIC_PHONE + '.'
+        'urinary conditions. Please consult a GP for personal care.'
     },
     {
       keys: /thyroid|hypothyroid|hyperthyroid|tsh|graves|hashimoto/i,
@@ -339,7 +328,7 @@
         '(thyroxine for hypothyroidism, antithyroid drugs or radioiodine for ' +
         'hyperthyroidism).\n\n' +
         '👨‍⚕️ Dr Irfan manages thyroid conditions and can order relevant ' +
-        'blood tests. Call ' + CLINIC_PHONE + '.'
+        'blood tests. Please consult a GP for personal evaluation.'
     },
     {
       keys: /sleep|insomnia|snoring|apnoea|apnea|tired|fatigue/i,
@@ -352,8 +341,8 @@
         '• Restless legs\n\n' +
         'Good sleep hygiene tips: consistent bedtime, avoid screens before ' +
         'bed, limit caffeine after midday, cool dark room.\n\n' +
-        '👨‍⚕️ If sleep problems are affecting your daily life, Dr Irfan can ' +
-        'assess and refer for a sleep study if needed. Call ' + CLINIC_PHONE + '.'
+        '👨‍⚕️ If sleep problems are affecting your daily life, please consult ' +
+        'Dr Irfan or a qualified GP for assessment and referral if needed.'
     }
   ];
 
@@ -368,13 +357,11 @@
       if (q.indexOf('who is dr irfan') !== -1) return SITE_KB.about;
       if (q.indexOf('qualifications') !== -1) return SITE_KB.qualifications;
       if (q.indexOf('career journey') !== -1) return SITE_KB.journey;
-      if (q.indexOf('contact & location') !== -1) return SITE_KB.contact;
       return null;
     }
 
-    // Only match typed queries that clearly ask about Dr Irfan / Emerald Lakes Medical Clinic
-    var asksAboutDoctor = /\b(dr\.?\s*irfan|irfan\s*vahidy|vahidy|his\s+(qualifications?|career|journey|philosophy|background|languages?|clinic|services?))\b/i.test(q);
-    var asksAboutThisClinic = /\b(emerald\s*lakes|this\s+clinic|your\s+clinic|dr\.?\s*(irfan|vahidy).*(clinic|phone|number|address|location))\b/i.test(q);
+    // Only match typed queries that clearly ask about Dr Irfan Vahidy
+    var asksAboutDoctor = /\b(dr\.?\s*irfan|irfan\s*vahidy|vahidy|his\s+(qualifications?|career|journey|philosophy|background|languages?|services?))\b/i.test(q);
 
     if (/^(who is|tell me about|about)\s+(dr\.?\s*irfan|vahidy|the doctor|dr)\b/i.test(q)) return SITE_KB.about;
     if (/^(what are )?(dr\.?\s*irfan'?s?|his)\s+qualifications?\??$/i.test(q) || /\b(fracgp|frcs|amc certificate)\b/i.test(q)) return SITE_KB.qualifications;
@@ -382,7 +369,6 @@
     if (asksAboutDoctor && /\b(service|treat|offer|areas of interest|special)\b/i.test(q)) return SITE_KB.services;
     if (asksAboutDoctor && /\b(philosoph|approach)\b/i.test(q)) return SITE_KB.philosophy;
     if (asksAboutDoctor && /\b(language|urdu|english|speak)\b/i.test(q)) return SITE_KB.languages;
-    if (asksAboutThisClinic || (asksAboutDoctor && /\b(phone|contact|address|location|where|reach|call)\b/i.test(q))) return SITE_KB.contact;
 
     return null;
   }
@@ -478,8 +464,8 @@
       '<div class="drw-cp-head">' +
       '<div class="drw-cp-head-avatar"><img src="images/drirfan.png" alt="Dr Irfan" onerror="this.style.display=\'none\'"></div>' +
       '<div class="drw-cp-head-info">' +
-      '<div class="drw-cp-title">Dr Irfan\'s Assistant</div>' +
-      '<div class="drw-cp-sub">Ask anything — medical, general or about Dr Irfan</div>' +
+      '<div class="drw-cp-title">AI Agent</div>' +
+      '<div class="drw-cp-sub">Dr Irfan Vahidy · Ask anything — medical or general</div>' +
       '</div>' +
       '<button class="drw-cp-close" id="drw-chat-close">&times;</button>' +
       '</div>' +
@@ -591,8 +577,8 @@
 
   function seedWelcome() {
     addMsg(
-      'Hi! I\'m Dr Irfan\'s AI assistant. I can answer:\n' +
-      '• Questions about Dr Irfan, his career and the clinic\n' +
+      'Hi! I\'m the AI Agent for Dr Irfan Vahidy. I can answer:\n' +
+      '• Questions about Dr Irfan Vahidy and his career\n' +
       '• Medical & health questions (Mental health, breathing techniques and more...)\n' +
       '• Any general question — just ask!\n\n' +
       'What would you like to know?',
@@ -603,8 +589,7 @@
       '🎓 Qualifications',
       '🌍 Career journey',
       '🧠 Mental health',
-      '🫁 Breathing techniques',
-      '📞 Contact & location'
+      '🫁 Breathing techniques'
     ]);
   }
 
@@ -637,9 +622,8 @@
       var offlineMed = matchMedical(t);
       if (offlineMed) { addMsg(offlineMed, 'sys'); return; }
       addMsg(
-        'Great question! For the most accurate answer, please consult Dr Irfan directly.\n\n' +
-        '📞 Call Emerald Lakes Medical Clinic: ' + CLINIC_PHONE + '\n' +
-        '🎙 Or use the AI voice call for instant 24/7 assistance.',
+        'Great question! For the most accurate answer, please consult Dr Irfan Vahidy or a qualified doctor.\n\n' +
+        '🎙 Or use the AI voice call for instant 24/7 support.',
         'sys'
       );
       setOpts([{ lbl: '🎙 Start AI voice call', cb: function () { closeChat(); openCall(); } }]);
@@ -664,8 +648,7 @@
         addMsg(fallbackMed, 'sys');
       } else {
         addMsg(
-          '⚠️ Couldn\'t reach the AI right now (' + (err && err.message ? err.message : 'network error') + '). Please try again, or:\n' +
-          '📞 Call ' + CLINIC_PHONE + '\n🎙 Use the AI voice call button',
+          '⚠️ Couldn\'t reach the AI Agent right now (' + (err && err.message ? err.message : 'network error') + '). Please try again, or use the AI voice call button.',
           'sys'
         );
       }
