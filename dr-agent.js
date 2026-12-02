@@ -40,8 +40,8 @@
     if (/appointment|booking|book|visit/i.test(t)) return 'This AI Agent shares general information only. Please consult a qualified GP for appointments or personal medical advice.';
     if (/interest|special|service|health/i.test(t)) return 'His interests include general medicine, childhood health, skin checks, chronic diseases, preventive care, and minor procedures.';
     if (/thank|thanks/i.test(t)) return 'You’re welcome.';
-    if (/^hi\b|^hello|^hey/i.test(t)) return 'Hello! I’m the AI Agent for Dr Irfan Vahidy. I can help with his background, qualifications, and general information.';
-    return 'I’m the AI Agent for Dr Irfan Vahidy and can help with his experience, qualifications, languages, and general information. For medical advice, consult a qualified doctor.';
+    if (/^hi\b|^hello|^hey/i.test(t)) return 'Hello! I am an AI Agent for your assistance. I can help with general information and Dr Vahidy’s background.';
+    return 'I am an AI Agent for your assistance and can help with Dr Vahidy’s experience, qualifications, languages, and general information. For medical advice, consult a qualified doctor.';
   }
 
   function sendText(text) {
@@ -59,7 +59,7 @@
     chat.classList.add('on');
     if (!greeted) {
       greeted = true;
-      addMessage('assistant', 'Hi! I’m the AI Agent for Dr Irfan Vahidy. I can help with his background, qualifications, and general information.');
+      addMessage('assistant', 'Hello! I am an AI Agent for your assistance. I can help with general information and Dr Vahidy’s background.');
     }
     setTimeout(function () { var input = el('cin'); if (input) input.focus(); }, 50);
   }

@@ -411,7 +411,10 @@
 
       var text = typeof d.reply === 'string' ? d.reply.trim() : '';
       if (!text) throw new Error('Empty response from AI');
-      return text;
+      return text
+        .replace(/Dr\.?\s*(?:Irfan\s*(?:Ahmad\s*)?)?Vahidy['’]?s?\s*(?:friendly\s*)?(?:AI\s*)?(?:website\s*)?assistant/gi, 'an AI Agent for your assistance')
+        .replace(/Dr\.?\s*Irfan['’]?s?\s*(?:friendly\s*)?(?:AI\s*)?(?:website\s*)?assistant/gi, 'an AI Agent for your assistance')
+        .replace(/\b(?:an?\s+)?(?:friendly\s+)?AI\s+(?:website\s+)?assistant\b/gi, 'an AI Agent');
     } catch (err) {
       if (timer) clearTimeout(timer);
       throw err;
@@ -537,7 +540,13 @@
       d.innerHTML = formatRichText(text);
     }
     body.appendChild(d);
-    body.scrollTop = body.scrollHeight;
+    if (role === 'usr') {
+      body.scrollTop = body.scrollHeight;
+    } else {
+      // Align the start of AI/system replies to the top of the chat viewport
+      var msgTop = d.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+      body.scrollTop = Math.max(0, msgTop - 16);
+    }
     history.push({ role: role, text: text });
   }
 
